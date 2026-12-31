@@ -228,55 +228,11 @@ export default function Home() {
           </Tabs>
         </section>
 
-        {/* Articles section */}
         <section id="articles" className="mb-16 md:mb-24 scroll-mt-20">
-          <div className="flex items-center gap-2 mb-6 md:mb-8">
-            <div className="w-2 h-2 bg-[#c5c5ff] rounded-full"></div>
-            <h2 className="text-xl md:text-2xl font-bold">artigos</h2>
-            <div className="h-px bg-[#2d2d3d] flex-grow ml-2"></div>
-          </div>
-
-          <div className="grid grid-cols-1 gap-4 md:gap-6">
-            <div className="p-4 md:p-5 border border-[#2d2d3d] rounded-md hover:border-[#c5c5ff] transition-colors">
-              <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-1 mb-2">
-                <h3 className="text-base md:text-lg font-semibold">Tutorial OCI8 + PHP 7.4 – O Guia para não bater a cabeça na tela</h3>
-                <span className="text-xs md:text-sm text-[#b3b3cc]">Abril 2025</span>
-              </div>
-              <p className="text-xs md:text-sm text-[#b3b3cc] mb-3">
-                Passei algumas horas apanhando pra fazer essa lib funcionar no PHP 7.4, então compartilhei o passo a passo que funcionou pra mim.
-              </p>
-              <Link target="_blank" href="https://dev.to/laurielylourenco/tutorial-oci8-php-74-o-guia-para-nao-bater-a-cabeca-na-tela-3hak" className="text-xs md:text-sm flex items-center text-[#c5c5ff] hover:underline">
-                Ler artigo <ArrowRight className="ml-1 h-3 w-3" />
-              </Link>
-            </div>
-
-            <div className="p-4 md:p-5 border border-[#2d2d3d] rounded-md hover:border-[#c5c5ff] transition-colors">
-              <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-1 mb-2">
-                <h3 className="text-base md:text-lg font-semibold">Implementando uma Tabela Hash em PHP para Armazenar Dados de Artilheiros do Brasileirão</h3>
-                <span className="text-xs md:text-sm text-[#b3b3cc]">Nov 2024</span>
-              </div>
-              <p className="text-xs md:text-sm text-[#b3b3cc] mb-3">
-                Esse tópico de programação foi algo que encontrei na faculdade, e achei que não teria entrado em contato com esse assunto se não fosse por ela
-                então escrevi sobre para auto lembrar.
-              </p>
-              <Link target="_blank" href="https://dev.to/laurielylourenco/implementando-uma-tabela-hash-em-php-para-armazenar-dados-de-artilheiros-do-brasileirao-35om" className="text-xs md:text-sm flex items-center text-[#c5c5ff] hover:underline">
-                Ler artigo <ArrowRight className="ml-1 h-3 w-3" />
-              </Link>
-            </div>
-
-            <div className="p-4 md:p-5 border border-[#2d2d3d] rounded-md hover:border-[#c5c5ff] transition-colors">
-              <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-1 mb-2">
-                <h3 className="text-base md:text-lg font-semibold">Criando um script de sorteio a partir de um CSV com PHP</h3>
-                <span className="text-xs md:text-sm text-[#b3b3cc]">Março 2024</span>
-              </div>
-              <p className="text-xs md:text-sm text-[#b3b3cc] mb-3">
-                No ano 2024, tive a oportunidade de desenvolver um mini script para conduzir um sorteio na minha empresa. Neste artigo, vou compartilhar o código que utilizei o elefantinho.
-              </p>
-              <Link target="_blank" href="https://dev.to/laurielylourenco/criando-um-script-de-sorteio-a-partir-de-um-csv-com-php-3n6f" className="text-xs md:text-sm flex items-center text-[#c5c5ff] hover:underline">
-                Ler artigo <ArrowRight className="ml-1 h-3 w-3" />
-              </Link>
-            </div>
-
+          <div className="flex items-center gap-2 mb-6 md:mb-8"><div className="w-2 h-2 bg-[#c5c5ff] rounded-full" /><h2 className="text-xl md:text-2xl font-bold">artigos</h2><div className="h-px bg-[#2d2d3d] flex-grow ml-2" /></div>
+          <div className="border border-[#2d2d3d] rounded-md p-5 md:p-6 bg-[#202031]">
+            <p className="text-sm text-[#b3b3cc] mb-4">Anotações, experiências e ideias sobre desenvolvimento, arquitetura e tecnologia.</p>
+            <Link href="/artigos" className="inline-flex items-center text-sm text-[#c5c5ff] hover:underline">Explorar artigos <ArrowRight className="ml-2 h-4 w-4" /></Link>
           </div>
         </section>
 
@@ -403,7 +359,7 @@ function MobileHeader() {
               </li>
               <li>
                 <Link
-                  href="#articles"
+                  href="/artigos"
                   className="hover:text-[#c5c5ff] transition-colors block py-2"
                   onClick={() => setIsMenuOpen(false)}
                 >
@@ -453,7 +409,7 @@ function DesktopHeader() {
             </Link>
           </li>
           <li>
-            <Link href="#articles" className="hover:text-[#c5c5ff] transition-colors">
+            <Link href="/artigos" className="hover:text-[#c5c5ff] transition-colors">
               artigos
             </Link>
           </li>
