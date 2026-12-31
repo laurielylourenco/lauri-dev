@@ -1,0 +1,28 @@
+---
+title: "O que comecei a observar ao estudar índices no PostgreSQL"
+description: "Uma introdução prática ao papel dos índices, suas vantagens e os custos que eles trazem."
+date: "2026-12-18"
+category: "Banco de dados"
+readingTime: "4 min"
+---
+
+## Índice não é otimização gratuita
+
+Índices ajudam o banco a localizar registros sem precisar percorrer toda a tabela em determinadas consultas. Isso pode reduzir bastante o trabalho de leitura.
+
+```sql
+CREATE INDEX idx_users_email ON users (email);
+
+EXPLAIN ANALYZE
+SELECT id, name FROM users WHERE email = 'dev@example.com';
+```
+
+## O outro lado da escolha
+
+Um índice ocupa espaço e também precisa ser atualizado quando os dados mudam. Criar índices para todas as colunas não é uma estratégia eficiente.
+
+Antes de adicionar um índice, vale observar as consultas reais, os filtros mais frequentes e o plano de execução.
+
+## Um hábito útil
+
+O comando EXPLAIN ANALYZE ajuda a comparar o plano escolhido pelo PostgreSQL com o tempo observado na execução. É um bom ponto de partida para investigar gargalos com dados, em vez de otimizar por intuição.
