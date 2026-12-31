@@ -1,0 +1,44 @@
+---
+title: "Entendendo o Strategy Pattern na prática"
+description: "Como sair de condicionais espalhadas para uma solução extensível usando o padrão Strategy."
+date: "2026-12-30"
+category: "Arquitetura"
+readingTime: "6 min"
+---
+
+## O problema começa com um código simples
+
+Imagine uma aplicação que calcula o valor de uma entrega. No início existe apenas uma modalidade, mas novas regras aparecem conforme o produto cresce.
+
+```ts
+function calculateShipping(type: string, weight: number) {
+  if (type === "express") return weight * 12
+  if (type === "standard") return weight * 6
+  if (type === "pickup") return 0
+  throw new Error("Invalid shipping type")
+}
+```
+
+## A ideia do Strategy
+
+O padrão Strategy encapsula cada algoritmo em uma implementação própria. O código que utiliza a estratégia depende de um contrato, e não precisa conhecer todos os detalhes de cada cálculo.
+
+```ts
+interface ShippingStrategy {
+  calculate(weight: number): number
+}
+class ExpressShipping implements ShippingStrategy {
+  calculate(weight: number) { return weight * 12 }
+}
+class StandardShipping implements ShippingStrategy {
+  calculate(weight: number) { return weight * 6 }
+}
+```
+
+## Quando vale a pena?
+
+Use essa abordagem quando existem variações reais de um comportamento e elas precisam ser escolhidas ou substituídas. Nem todo if precisa virar um design pattern: a abstração deve resolver um problema, não apenas aumentar a quantidade de arquivos.
+
+## Conclusão
+
+O principal ganho não é eliminar condicionais a qualquer custo. É separar responsabilidades e permitir que novas estratégias sejam adicionadas sem reescrever o contexto que as utiliza.
